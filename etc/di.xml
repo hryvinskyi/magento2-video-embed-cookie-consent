@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Hryvinskyi\VideoEmbedCookieConsent\Model\PlayerCategoriesInterface"
+                type="Hryvinskyi\VideoEmbedCookieConsent\Model\PlayerCategories"/>
+
+    <type name="Hryvinskyi\VideoEmbed\Model\Ask\AsksBeforePlayingPool">
+        <arguments>
+            <argument name="entries" xsi:type="array">
+                <item name="cookie_consent" xsi:type="object">Hryvinskyi\VideoEmbedCookieConsent\Model\AsCookieConsentSays</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!--
+        By provider: the category asked for while no blocking rule of the store covers its player, and the start of
+        each address the player is loaded from. A provider added to the videos is asked about once it stands here.
+    -->
+    <type name="Hryvinskyi\VideoEmbedCookieConsent\Model\PlayerCategories">
+        <arguments>
+            <argument name="players" xsi:type="array">
+                <item name="youtube" xsi:type="array">
+                    <item name="category" xsi:type="string">marketing</item>
+                    <item name="addresses" xsi:type="array">
+                        <item name="nocookie" xsi:type="string">https://www.youtube-nocookie.com/embed/</item>
+                        <item name="youtube" xsi:type="string">https://www.youtube.com/embed/</item>
+                    </item>
+                </item>
+                <item name="vimeo" xsi:type="array">
+                    <item name="category" xsi:type="string">marketing</item>
+                    <item name="addresses" xsi:type="array">
+                        <item name="vimeo" xsi:type="string">https://player.vimeo.com/video/</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>
